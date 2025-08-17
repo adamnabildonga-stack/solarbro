@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>SolarProfit - استثمر في مستقبل الطاقة الشمسية</title>
+
+    <!-- Mobile optimization meta tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SolarProfit">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#FFB300">
+    <meta name="msapplication-navbutton-color" content="#FFB300">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <!-- PWA manifest -->
+    <link rel="manifest"
+        href="data:application/json;base64,eyJuYW1lIjoiU29sYXJQcm9maXQiLCJzaG9ydF9uYW1lIjoiU29sYXJQcm9maXQiLCJzdGFydF91cmwiOiIuLyIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwidGhlbWVfY29sb3IiOiIjRkZCMzAwIiwiYmFja2dyb3VuZF9jb2xvciI6IiNGRkIzMDAiLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M00zUnZjbWN2TWpBd01DOXpkbWNpSUhacFpYZENiM2c5SWpBZ01DQXlOQ0F5TkNJK1BHTnBjbU5zWlNCamVEMGlNVElpSUdONVBTSXhNaUlnY2owaU5pSWdabWxzYkQwaVl6QXdNREF3TUNJdlBqeDBaWGgwSUhnOUlqRXlJaUI1UFNJeE5pNDFJaUJtYVd4c1BTSWpabVptSWlCbWIyNTBMWE5wZW1VOUlqRTBJaUJtYjI1MExXWmhiV2xzZVQwaVFYSnBZV3dpSUhSbGVIUXRZVzVqYUc5eVBTSnRhV1JrYkdVaVBqOHZQQzkwWlhoMFBqd3ZjM1puUGc9PSIsInNpemVzIjoiMjR4MjQiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9XX0=">
+
+    <!-- Prevent zoom on input focus -->
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no, viewport-fit=cover">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="local_sync.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FFE082 0%, #F5F5F5 100%);
+            min-height: 100vh;
+            direction: rtl;
+        }
+
+        .app-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: #000;
+            border-radius: 25px;
+            padding: 10px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            min-height: 100vh;
+        }
+
+        .screen {
+            width: 100%;
+            min-height: calc(100vh - 20px);
+            background: linear-gradient(135deg, #FFE082 0%, #F5F5F5 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .status-bar {
+            height: 30px;
+            background: #FFB300;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Authentication Styles */
+        .auth-container {
+            padding: 40px 20px;
+            text-align: center;
+            min-height: calc(100vh - 50px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .app-logo {
+            font-size: 64px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-10px);
+            }
+
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .app-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #FFB300;
+            margin-bottom: 10px;
+        }
+
+        .app-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .auth-form {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #E0E0E0;
+            border-radius: 12px;
+            font-size: 16px;
+            background: #F8F9FA;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #FFB300;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(255, 179, 0, 0.1);
+        }
+
+        .auth-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #FFB300 0%, #FF8F00 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .auth-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .auth-switch {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .auth-switch a {
+            color: #FFB300;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #FFB300;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        /* App Content Styles */
+        .app-content {
+            padding: 20px;
+            min-height: calc(100vh - 110px);
+            overflow-y: auto;
+            display: none;
+        }
+
+        .app-content.active {
+            display: block;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: #FFB300;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            margin-left: 15px;
+        }
+
+        .user-info h2 {
+            font-size: 18px;
+            color: #212121;
+            margin-bottom: 4px;
+        }
+
+        .user-info p {
+            font-size: 12px;
+            color: #757575;
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, #FFB300 0%, #FF8F00 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 179, 0, 0.3);
+        }
+
+        .balance-title {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .balance-amount {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .stat-title {
+            font-size: 12px;
+            color: #757575;
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 20px);
+            max-width: 380px;
+            background: white;
+            border-radius: 20px;
+            padding: 10px;
+            display: none;
+            justify-content: space-around;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .bottom-nav.active {
+            display: flex;
+        }
+
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 10px 5px;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.3s;
+            font-size: 12px;
+        }
+
+        .nav-item.active {
+            background: #FFB300;
+            color: white;
+        }
+
+        .nav-item:hover {
+            background: #FFE082;
+        }
+
+        .nav-item.active:hover {
+            background: #FF8F00;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .screen-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .screen-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .plan-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .plan-card:hover {
+            border-color: #FFB300;
+            transform: translateY(-2px);
+        }
+
+        .plan-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .plan-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #212121;
+        }
+
+        .plan-badge {
+            background: #FFB300;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .plan-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .plan-detail {
+            text-align: center;
+        }
+
+        .plan-detail-value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #FFB300;
+            margin-bottom: 4px;
+        }
+
+        .plan-detail-label {
+            font-size: 12px;
+            color: #757575;
+        }
+
+        .invest-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #FFB300 0%, #FF8F00 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .invest-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .wallet-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .withdraw-disabled {
+            background: #ccc !important;
+            cursor: not-allowed !important;
+        }
+
+        .withdraw-status {
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .withdraw-status.allowed {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .withdraw-status.not-allowed {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Charge Steps Styles */
+        .charge-step {
+            display: none;
+            animation: slideIn 0.3s ease-in-out;
+        }
+
+        .charge-step.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .waiting-animation {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .admin-number-card {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .admin-number {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+            letter-spacing: 2px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px dashed rgba(255, 255, 255, 0.5);
+        }
+
+        .network-info {
+            font-size: 16px;
+            margin: 8px 0;
+            opacity: 0.9;
+        }
+
+        .amount-info {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 8px 0;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+        .upload-area {
+            border: 3px dashed #FFB300;
+            border-radius: 15px;
+            padding: 40px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #FFF8E1;
+        }
+
+        .upload-area:hover {
+            border-color: #FF8F00;
+            background: #FFF3C4;
+            transform: translateY(-2px);
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .upload-hint {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .uploaded-image {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .remove-image {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #F44336;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        #imagePreview {
+            position: relative;
+            display: inline-block;
+        }
+
+        .success-icon {
+            animation: bounce 1s infinite;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .step-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #E0E0E0;
+            margin: 0 5px;
+            transition: all 0.3s;
+        }
+
+        .step-dot.active {
+            background: #FFB300;
+            transform: scale(1.2);
+        }
+
+        .step-dot.completed {
+            background: #4CAF50;
+        }
+
+        /* Notification Styles */
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        .notification-content {
+            display: flex;
+            align-items: center;
+        }
+
+        .notification-icon {
+            font-size: 24px;
+            margin-left: 12px;
+        }
+
+        .notification-text {
+            flex: 1;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        /* iOS Safari specific fixes */
+        @supports (-webkit-touch-callout: none) {
+            .app-container {
+                height: -webkit-fill-available;
+                min-height: -webkit-fill-available;
+            }
+
+            .screen {
+                height: -webkit-fill-available;
+                min-height: -webkit-fill-available;
+            }
+
+            .auth-container {
+                min-height: -webkit-fill-available;
+            }
+        }
+
+        /* Prevent zoom on input focus (iOS) */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        input[type="tel"],
+        select {
+            font-size: 16px !important;
+            -webkit-appearance: none;
+            -webkit-border-radius: 0;
+            border-radius: 12px;
+        }
+
+        /* iOS button fixes */
+        button {
+            -webkit-appearance: none;
+            -webkit-border-radius: 0;
+            border-radius: 12px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* iOS scroll fixes */
+        .app-content {
+            -webkit-overflow-scrolling: touch;
+            overflow-y: auto;
+        }
+
+        /* Safe area support for iPhone X and newer */
+        @supports (padding: max(0px)) {
+            .app-container {
+                padding-left: max(10px, env(safe-area-inset-left));
+                padding-right: max(10px, env(safe-area-inset-right));
+                padding-top: max(10px, env(safe-area-inset-top));
+                padding-bottom: max(10px, env(safe-area-inset-bottom));
+            }
+
+            .bottom-nav {
+                padding-bottom: max(10px, env(safe-area-inset-bottom));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .app-container {
+                width: 100%;
+                height: 100vh;
+                height: -webkit-fill-available;
+                border-radius: 0;
+                padding: 0;
+                margin: 0;
+            }
+
+            .screen {
+                border-radius: 0;
+                height: 100vh;
+                height: -webkit-fill-available;
+            }
+
+            .bottom-nav {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                max-width: none;
+                border-radius: 0;
+                padding-bottom: max(10px, env(safe-area-inset-bottom));
+            }
+
+            .app-content {
+                padding-bottom: calc(80px + max(10px, env(safe-area-inset-bottom)));
+            }
+
+            .auth-container {
+                padding: max(40px, env(safe-area-inset-top) + 20px) 20px max(40px, env(safe-area-inset-bottom) + 20px);
+            }
+        }
+
+        /* iPhone specific viewport fixes */
+        @media screen and (max-device-width: 480px) {
+            html {
+                -webkit-text-size-adjust: 100%;
+                -ms-text-size-adjust: 100%;
+            }
+
+            body {
+                -webkit-touch-callout: none;
+                -webkit-user-select: none;
+                -khtml-user-select: none;
+                -moz-user-select: none;
+                -ms-user-select: none;
+                user-select: none;
+            }
+
+            input,
+            textarea,
+            select {
+                -webkit-user-select: text;
+                -khtml-user-select: text;
+                -moz-user-select: text;
+                -ms-user-select: text;
+                user-select: text;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <div class="screen">
+            <div class="status-bar">
+                <span id="time">9:41</span>
+                <span>SolarProfit</span>
+                <span>🔋 100%</span>
+            </div>
+
+            <!-- Authentication Screen -->
+            <div id="authScreen" class="auth-container">
+                <div class="app-logo">🌞</div>
+                <div class="app-title">SolarProfit</div>
+                <div class="app-subtitle">استثمر في مستقبل الطاقة الشمسية</div>
+
+                <!-- Login Form -->
+                <div id="loginForm" class="auth-form">
+                    <h3 style="text-align: center; margin-bottom: 25px; color: #333;">تسجيل الدخول</h3>
+
+                    <div class="success-message" id="loginSuccess"></div>
+                    <div class="error-message" id="loginError"></div>
+
+                    <div class="form-group">
+                        <label class="form-label">البريد الإلكتروني</label>
+                        <input type="email" class="form-input" id="loginEmail" placeholder="أدخل بريدك الإلكتروني"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">كلمة المرور</label>
+                        <input type="password" class="form-input" id="loginPassword" placeholder="أدخل كلمة المرور"
+                            required>
+                    </div>
+
+                    <button class="auth-btn" onclick="handleLogin()">
+                        <i class="fas fa-sign-in-alt"></i> دخول
+                    </button>
+
+                    <div class="loading" id="loginLoading">
+                        <div class="spinner"></div>
+                        <p>جاري تسجيل الدخول...</p>
+                    </div>
+                </div>
+
+                <!-- Register Form -->
+                <div id="registerForm" class="auth-form" style="display: none;">
+                    <h3 style="text-align: center; margin-bottom: 25px; color: #333;">إنشاء حساب جديد</h3>
+
+                    <div class="success-message" id="registerSuccess"></div>
+                    <div class="error-message" id="registerError"></div>
+
+                    <div class="form-group">
+                        <label class="form-label">الاسم الكامل</label>
+                        <input type="text" class="form-input" id="registerName" placeholder="أدخل اسمك الكامل" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">البريد الإلكتروني</label>
+                        <input type="email" class="form-input" id="registerEmail" placeholder="أدخل بريدك الإلكتروني"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">رقم الهاتف</label>
+                        <input type="tel" class="form-input" id="registerPhone" placeholder="أدخل رقم هاتفك" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">كلمة المرور</label>
+                        <input type="password" class="form-input" id="registerPassword" placeholder="أدخل كلمة المرور"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">تأكيد كلمة المرور</label>
+                        <input type="password" class="form-input" id="confirmPassword"
+                            placeholder="أعد إدخال كلمة المرور" required>
+                    </div>
+
+                    <button class="auth-btn" onclick="handleRegister()">
+                        <i class="fas fa-user-plus"></i> إنشاء حساب
+                    </button>
+
+                    <div class="loading" id="registerLoading">
+                        <div class="spinner"></div>
+                        <p>جاري إنشاء الحساب...</p>
+                    </div>
+                </div>
+
+                <!-- Auth Switch -->
+                <div class="auth-switch">
+                    <span id="authSwitchText">ليس لديك حساب؟</span>
+                    <a id="authSwitchLink" onclick="toggleAuthForm()">إنشاء حساب جديد</a>
+                </div>
+            </div>
+
+            <!-- App Content -->
+            <div class="app-content" id="appContent">
+                <!-- Home Screen -->
+                <div id="homeScreen" class="screen-content active">
+                    <div class="header">
+                        <div class="user-avatar">👤</div>
+                        <div class="user-info">
+                            <h2 id="userName">مرحباً، أحمد محمد</h2>
+                            <p>مستثمر في الطاقة الشمسية</p>
+                        </div>
+                    </div>
+
+                    <div class="balance-card">
+                        <div class="balance-title">💰 رصيد المحفظة</div>
+                        <div class="balance-amount" id="userBalance">1,250.00 جنيه</div>
+                        <div style="font-size: 12px; opacity: 0.8;">📈 متاح للاستثمار والسحب</div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="color: #4CAF50;">💰</div>
+                            <div class="stat-title">الربح اليومي</div>
+                            <div class="stat-value" style="color: #4CAF50;" id="dailyEarnings">35.00 جنيه</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="color: #FFB300;">📊</div>
+                            <div class="stat-title">إجمالي الأرباح</div>
+                            <div class="stat-value" style="color: #FFB300;" id="totalEarnings">850.00 جنيه</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="color: #1976D2;">📈</div>
+                            <div class="stat-title">الاستثمارات النشطة</div>
+                            <div class="stat-value" style="color: #1976D2;" id="activeInvestments">2</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="color: #9C27B0;">⏰</div>
+                            <div class="stat-title">أيام متبقية</div>
+                            <div class="stat-value" style="color: #9C27B0;">18 يوم</div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="action-btn" onclick="switchScreen('investment')">
+                            <span class="action-icon" style="color: #4CAF50;">📈</span>
+                            <span class="action-title">خطط الاستثمار</span>
+                        </button>
+                        <button class="action-btn" onclick="switchScreen('wallet')">
+                            <span class="action-icon" style="color: #FFB300;">💳</span>
+                            <span class="action-title">شحن الرصيد</span>
+                        </button>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button class="auth-btn" onclick="logout()"
+                            style="background: linear-gradient(135deg, #F44336 0%, #D32F2F 100%); max-width: 200px;">
+                            <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Investment Plans Screen -->
+                <div id="investmentScreen" class="screen-content">
+                    <h2 style="text-align: center; margin-bottom: 20px; color: #333;">خطط الاستثمار</h2>
+
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <div class="plan-name">الخطة الأساسية</div>
+                            <div class="plan-badge">أساسي</div>
+                        </div>
+                        <div class="plan-details">
+                            <div class="plan-detail">
+                                <div class="plan-detail-value">100</div>
+                                <div class="plan-detail-label">جنيه</div>
+                            </div>
+                            <div class="plan-detail">
+                                <div class="plan-detail-value">5</div>
+                                <div class="plan-detail-label">جنيه/يوم</div>
+                            </div>
+                            <div class="plan-detail">
+                                <div class="plan-detail-value">30</div>
+                                <div class="plan-detail-label">يوم</div>
+                            </div>
+                        </div>
+                        <button class="invest-btn" onclick="investInPlan('basic')">استثمر الآن - ربح 50%</button>
+                    </div>
+
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <div class="plan-name">الخطة المتقدمة</div>
+                            <div class="plan-badge" style="background: #1976D2;">متقدم</div>
+                        </div>
+                        <div class="plan-details">
+                            <div class="plan-detail">
+                                <div class="plan-detail-value">500</div>
+                                <div class="plan-detail-label">جنيه</div>
+                            </div>
+                            <div class="plan-detail">
+                                <div class="plan-detail-value">30</div>
+                                <div class="plan-detail-label">جنيه/يوم</div>
+                            </div>
+                            <div class="plan-detail">
+                                <div class="plan-detail-value">30</div>
+                                <div class="plan-detail-label">يوم</div>
+                            </div>
+                        </div>
+                        <button class="invest-btn" onclick="investInPlan('advanced')">استثمر الآن - ربح 80%</button>
+                    </div>
+
+                    <div class="plan-card">
+                        <div class="plan-header">
+                            <div class="plan-name">الخطة المميزة</div>
+                            <div class="plan-badge" style="background: #9C27B0;">مميز</div>
+                        </div>
+                        <div class="plan-details">
+                            <div class="plan-detail">
+                                <div class="plan-detail-value">1000</div>
+                                <div class="plan-detail-label">جنيه</div>
+                            </div>
+                            <div class="plan-detail">
+                                <div class="plan-detail-value">70</div>
+                                <div class="plan-detail-label">جنيه/يوم</div>
+                            </div>
+                            <div class="plan-detail">
+                                <div class="plan-detail-value">30</div>
+                                <div class="plan-detail-label">يوم</div>
+                            </div>
+                        </div>
+                        <button class="invest-btn" onclick="investInPlan('premium')">استثمر الآن - ربح 110%</button>
+                    </div>
+                </div>
+
+                <!-- Wallet Screen -->
+                <div id="walletScreen" class="screen-content">
+                    <h2 style="text-align: center; margin-bottom: 20px; color: #333;">إدارة المحفظة</h2>
+
+                    <!-- Charge Balance Section -->
+                    <div class="wallet-card">
+                        <h3 style="margin-bottom: 15px; color: #333;">
+                            <i class="fas fa-mobile-alt" style="margin-left: 8px; color: #FFB300;"></i>
+                            طلب شحن رصيد
+                        </h3>
+
+                        <!-- Step 1: Choose Network -->
+                        <div id="chargeStep1" class="charge-step active">
+                            <div class="form-group">
+                                <label class="form-label">الخطوة 1: اختر طريقة الشحن</label>
+                                <select class="form-input" id="chargeNetwork" onchange="showStep2()">
+                                    <option value="">اختر الشبكة</option>
+                                    <option value="vodafone">فودافون كاش</option>
+                                    <option value="etisalat">اتصالات كاش</option>
+                                    <option value="orange">أورانج كاش</option>
+                                    <option value="we">وي كاش</option>
+                                    <option value="bank">تحويل بنكي</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Enter User Number -->
+                        <div id="chargeStep2" class="charge-step" style="display: none;">
+                            <div class="form-group">
+                                <label class="form-label">الخطوة 2: أدخل رقم هاتفك</label>
+                                <input type="text" class="form-input" id="userNumber" placeholder="أدخل رقم هاتفك">
+                                <small style="color: #666; font-size: 12px;">الرقم الذي ستقوم بالشحن منه</small>
+                            </div>
+                            <button class="auth-btn" onclick="showStep3()">التالي</button>
+                        </div>
+
+                        <!-- Step 3: Enter Amount -->
+                        <div id="chargeStep3" class="charge-step" style="display: none;">
+                            <div class="form-group">
+                                <label class="form-label">الخطوة 3: أدخل المبلغ</label>
+                                <input type="number" class="form-input" id="chargeAmount" placeholder="أدخل المبلغ">
+                                <small style="color: #666; font-size: 12px;">الحد الأدنى: 10 جنيه</small>
+                            </div>
+                            <button class="auth-btn" onclick="console.log('Button clicked!'); submitChargeRequest();"
+                                id="submitChargeBtn">إرسال طلب الشحن</button>
+                        </div>
+
+                        <!-- Step 4: Waiting for Admin -->
+                        <div id="chargeStep4" class="charge-step" style="display: none;">
+                            <div class="waiting-animation">
+                                <div class="spinner"></div>
+                                <h3 style="color: #FFB300; margin-bottom: 15px;">انتظر من فضلك...</h3>
+                                <p style="color: #666;">جاري مراجعة طلب الشحن من قبل الإدارة</p>
+                                <div id="waitingTimer" style="margin-top: 15px; font-weight: bold; color: #FF6B35;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 5: Show Admin Number -->
+                        <div id="chargeStep5" class="charge-step" style="display: none;">
+                            <div style="text-align: center;">
+                                <div class="success-icon" style="font-size: 48px; color: #4CAF50; margin-bottom: 15px;">
+                                    ✅</div>
+                                <h3 style="color: #4CAF50; margin-bottom: 20px;">تم قبول طلب الشحن!</h3>
+
+                                <div class="admin-number-card">
+                                    <h4 style="margin-bottom: 10px; color: #333;">قم بالتحويل إلى الرقم التالي:</h4>
+                                    <div class="admin-number" id="adminNumber">01234567890</div>
+                                    <div class="network-info" id="networkInfo"></div>
+                                    <div class="amount-info" id="amountInfo"></div>
+                                </div>
+
+                                <button class="auth-btn" onclick="showStep6()" style="margin-top: 20px;">
+                                    تم التحويل - إرسال إثبات
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 6: Upload Screenshot -->
+                        <div id="chargeStep6" class="charge-step" style="display: none;">
+                            <div style="text-align: center;">
+                                <h3 style="color: #333; margin-bottom: 20px;">إرسال إثبات التحويل</h3>
+
+                                <div class="upload-area" id="uploadArea"
+                                    onclick="document.getElementById('screenshotInput').click()">
+                                    <div class="upload-icon">📷</div>
+                                    <div class="upload-text">اضغط لرفع صورة إثبات التحويل</div>
+                                    <div class="upload-hint">PNG, JPG أو JPEG</div>
+                                </div>
+
+                                <input type="file" id="screenshotInput" accept="image/*" style="display: none;"
+                                    onchange="handleScreenshotUpload(event)">
+
+                                <div id="imagePreview" style="display: none; margin: 15px 0;">
+                                    <img id="previewImg" class="uploaded-image"
+                                        style="max-width: 100%; border-radius: 10px;">
+                                    <button class="remove-image" onclick="removeImage()">×</button>
+                                </div>
+
+                                <button class="auth-btn" id="confirmChargeBtn" onclick="confirmCharge()"
+                                    style="display: none; margin-top: 15px;">
+                                    تأكيد إرسال الطلب
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 7: Final Confirmation -->
+                        <div id="chargeStep7" class="charge-step" style="display: none;">
+                            <div style="text-align: center;">
+                                <div class="success-icon" style="font-size: 64px; color: #4CAF50; margin-bottom: 20px;">
+                                    🎉</div>
+                                <h3 style="color: #4CAF50; margin-bottom: 15px;">تم إرسال الطلب بنجاح!</h3>
+                                <p style="color: #666; margin-bottom: 15px;">تم إرسال طلبك مع إثبات التحويل إلى الإدارة
+                                </p>
+                                <p style="color: #FF6B35; margin-bottom: 20px; font-weight: bold;">⏳ في انتظار مراجعة
+                                    الإدارة وإضافة المبلغ</p>
+                                <div
+                                    style="background: #E3F2FD; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                                    <p style="color: #1976D2; font-size: 14px; margin: 0;">
+                                        💡 ستحصل على إشعار فور قبول الطلب وإضافة المبلغ لرصيدك
+                                    </p>
+                                </div>
+                                <button class="auth-btn" onclick="resetChargeForm()">طلب شحن جديد</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Withdraw Section -->
+                    <div class="wallet-card" style="margin-top: 20px;">
+                        <h3 style="margin-bottom: 15px; color: #333;">
+                            <i class="fas fa-money-bill-wave" style="margin-left: 8px; color: #4CAF50;"></i>
+                            سحب الأرباح
+                        </h3>
+
+                        <div id="withdrawStatus" style="margin-bottom: 15px;"></div>
+
+                        <div class="form-group">
+                            <label class="form-label">المبلغ المطلوب سحبه</label>
+                            <input type="number" class="form-input" id="withdrawAmount"
+                                placeholder="أدخل المبلغ بالجنيه">
+                            <small style="color: #666; font-size: 12px;">الحد الأدنى: 10 جنيه</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">اختر طريقة السحب</label>
+                            <select class="form-input" id="withdrawalMethod">
+                                <option value="">اختر طريقة السحب</option>
+                                <option value="vodafone">فودافون كاش</option>
+                                <option value="etisalat">اتصالات كاش</option>
+                                <option value="orange">أورانج كاش</option>
+                                <option value="we">وي كاش</option>
+                                <option value="bank">تحويل بنكي</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">رقم المحفظة</label>
+                            <input type="text" class="form-input" id="walletNumber" placeholder="أدخل رقم المحفظة">
+                        </div>
+
+                        <button class="auth-btn" onclick="withdrawMoney()" id="withdrawBtn">طلب السحب</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="bottom-nav" id="bottomNav">
+                <div class="nav-item active" onclick="switchScreen('home')">
+                    <span class="nav-icon">🏠</span>
+                    الرئيسية
+                </div>
+                <div class="nav-item" onclick="switchScreen('investment')">
+                    <span class="nav-icon">📈</span>
+                    الاستثمار
+                </div>
+                <div class="nav-item" onclick="switchScreen('wallet')">
+                    <span class="nav-icon">💳</span>
+                    المحفظة
+                </div>
+                <div class="nav-item" onclick="alert('الملف الشخصي قريباً!')">
+                    <span class="nav-icon">👤</span>
+                    الملف الشخصي
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+        let userBalance = 0;
+        let isLoggedIn = false;
+        let registeredUsers = [
+            {
+                email: 'admin@solarprofit.com',
+                password: 'admin123',
+                name: 'أحمد محمد',
+                balance: 1250.00,
+                totalEarnings: 850.00,
+                dailyEarnings: 35.00,
+                activeInvestments: [],
+                chargeRequests: [],
+                withdrawRequests: [],
+                registrationDate: new Date().toISOString()
+            }
+        ];
+
+        // Investment plans
+        const investmentPlans = {
+            basic: { name: 'الأساسية', amount: 100, dailyReturn: 5, duration: 30, totalReturn: 150 },
+            advanced: { name: 'المتقدمة', amount: 500, dailyReturn: 30, duration: 30, totalReturn: 900 },
+            premium: { name: 'المميزة', amount: 1000, dailyReturn: 70, duration: 30, totalReturn: 2100 }
+        };
+
+        // Charge management system
+        let chargeRequests = [];
+        let adminApprovedCharges = [];
+        let localSync = null;
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function () {
+            updateTime();
+            setInterval(updateTime, 1000);
+            loadRegisteredUsers();
+
+            // Initialize local sync system
+            if (typeof LocalSync !== 'undefined') {
+                localSync = new LocalSync();
+                console.log('🔄 Local sync initialized - ready to receive requests from any device');
+            } else {
+                console.error('❌ Local sync not available');
+            }
+
+            // Add event listener for submit button as backup
+            setTimeout(() => {
+                const submitBtn = document.getElementById('submitChargeBtn');
+                if (submitBtn) {
+                    submitBtn.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        console.log('Button clicked via event listener');
+                        submitChargeRequest();
+                    });
+                    console.log('Event listener added to submit button');
+                } else {
+                    console.log('Submit button not found');
+                }
+            }, 1000);
+        });
+
+        // Load registered users from localStorage
+        function loadRegisteredUsers() {
+            const savedUsers = localStorage.getItem('solarprofit_users');
+            if (savedUsers) {
+                registeredUsers = JSON.parse(savedUsers);
+            }
+        }
+
+        // Save registered users to localStorage
+        function saveRegisteredUsers() {
+            localStorage.setItem('solarprofit_users', JSON.stringify(registeredUsers));
+        }
+
+        // Update time
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('ar-EG', {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            });
+            document.getElementById('time').textContent = timeString;
+        }
+
+        // Authentication functions
+        function toggleAuthForm() {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const switchText = document.getElementById('authSwitchText');
+            const switchLink = document.getElementById('authSwitchLink');
+
+            if (loginForm.style.display === 'none') {
+                // Show login form
+                loginForm.style.display = 'block';
+                registerForm.style.display = 'none';
+                switchText.textContent = 'ليس لديك حساب؟';
+                switchLink.textContent = 'إنشاء حساب جديد';
+            } else {
+                // Show register form
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'block';
+                switchText.textContent = 'لديك حساب بالفعل؟';
+                switchLink.textContent = 'تسجيل الدخول';
+            }
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const loading = document.getElementById('loginLoading');
+            const errorDiv = document.getElementById('loginError');
+            const successDiv = document.getElementById('loginSuccess');
+
+            // Clear previous messages
+            errorDiv.style.display = 'none';
+            successDiv.style.display = 'none';
+
+            // Validate inputs
+            if (!email || !password) {
+                showError('loginError', 'يرجى ملء جميع الحقول');
+                return;
+            }
+
+            // Show loading
+            loading.style.display = 'block';
+
+            // Simulate login process
+            setTimeout(() => {
+                loading.style.display = 'none';
+
+                // Check if user exists in registered users
+                const user = registeredUsers.find(u => u.email === email && u.password === password);
+
+                if (user) {
+                    currentUser = { name: user.name, email: user.email };
+                    showApp();
+                    showSuccess('loginSuccess', 'تم تسجيل الدخول بنجاح!');
+                } else {
+                    showError('loginError', 'بيانات الدخول غير صحيحة');
+                }
+            }, 2000);
+        }
+
+        function handleRegister() {
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const phone = document.getElementById('registerPhone').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const loading = document.getElementById('registerLoading');
+            const errorDiv = document.getElementById('registerError');
+            const successDiv = document.getElementById('registerSuccess');
+
+            // Clear previous messages
+            errorDiv.style.display = 'none';
+            successDiv.style.display = 'none';
+
+            // Validate inputs
+            if (!name || !email || !phone || !password || !confirmPassword) {
+                showError('registerError', 'يرجى ملء جميع الحقول');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showError('registerError', 'كلمات المرور غير متطابقة');
+                return;
+            }
+
+            if (password.length < 6) {
+                showError('registerError', 'كلمة المرور يجب أن تكون 6 أحرف على الأقل');
+                return;
+            }
+
+            // Show loading
+            loading.style.display = 'block';
+
+            // Simulate registration process
+            setTimeout(() => {
+                loading.style.display = 'none';
+
+                // Check if email already exists
+                const existingUser = registeredUsers.find(u => u.email === email);
+                if (existingUser) {
+                    showError('registerError', 'البريد الإلكتروني مُسجل بالفعل');
+                    return;
+                }
+
+                // Add new user to registered users
+                registeredUsers.push({
+                    email: email,
+                    password: password,
+                    name: name,
+                    phone: phone,
+                    balance: 0,
+                    totalEarnings: 0,
+                    dailyEarnings: 0,
+                    activeInvestments: [],
+                    chargeRequests: [],
+                    withdrawRequests: [],
+                    registrationDate: new Date().toISOString()
+                });
+
+                // Save to localStorage
+                saveRegisteredUsers();
+
+                showSuccess('registerSuccess', `مرحباً ${name}! تم إنشاء حسابك بنجاح. يمكنك الآن تسجيل الدخول`);
+
+                // Switch to login form after successful registration
+                setTimeout(() => {
+                    toggleAuthForm();
+                    document.getElementById('loginEmail').value = email;
+                }, 2000);
+            }, 2000);
+        }
+
+        function showApp() {
+            document.getElementById('authScreen').style.display = 'none';
+            document.getElementById('appContent').classList.add('active');
+            document.getElementById('bottomNav').classList.add('active');
+            isLoggedIn = true;
+
+            // Update user info
+            if (currentUser) {
+                document.getElementById('userName').textContent = `مرحباً، ${currentUser.name}`;
+                updateUserDisplay();
+                checkWithdrawStatus();
+                // Update balance display with user's name
+                const balanceCard = document.querySelector('.balance-card');
+                if (balanceCard) {
+                    const subtitle = balanceCard.querySelector('div:last-child');
+                    if (subtitle) {
+                        subtitle.textContent = `📈 مرحباً ${currentUser.name} - متاح للاستثمار والسحب`;
+                    }
+                }
+            }
+        }
+
+        function logout() {
+            if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                document.getElementById('authScreen').style.display = 'block';
+                document.getElementById('appContent').classList.remove('active');
+                document.getElementById('bottomNav').classList.remove('active');
+                isLoggedIn = false;
+                currentUser = null;
+
+                // Reset forms
+                document.getElementById('loginEmail').value = '';
+                document.getElementById('loginPassword').value = '';
+                clearMessages();
+            }
+        }
+
+        function showError(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.style.display = 'block';
+        }
+
+        function showSuccess(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.style.display = 'block';
+        }
+
+        function clearMessages() {
+            const messages = document.querySelectorAll('.success-message, .error-message');
+            messages.forEach(msg => {
+                msg.style.display = 'none';
+                msg.textContent = '';
+            });
+        }
+
+        // Navigation functions
+        function switchScreen(screenName) {
+            if (!isLoggedIn) return;
+
+            // Hide all screens
+            const screens = document.querySelectorAll('.screen-content');
+            screens.forEach(screen => screen.classList.remove('active'));
+
+            // Remove active class from all nav items
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+
+            // Show selected screen
+            document.getElementById(screenName + 'Screen').classList.add('active');
+
+            // Add active class to clicked nav item
+            const targetNavItem = Array.from(navItems).find(item => {
+                const text = item.textContent.trim();
+                return (screenName === 'home' && text.includes('الرئيسية')) ||
+                    (screenName === 'investment' && text.includes('الاستثمار')) ||
+                    (screenName === 'wallet' && text.includes('المحفظة'));
+            });
+            if (targetNavItem) {
+                targetNavItem.classList.add('active');
+            }
+
+            // Update withdraw status when entering wallet screen
+            if (screenName === 'wallet') {
+                checkWithdrawStatus();
+                resetChargeForm(); // Reset charge form when entering wallet screen
+            }
+        }
+
+        // Investment functions
+        function investInPlan(planType) {
+            const plan = investmentPlans[planType];
+            const user = registeredUsers.find(u => u.email === currentUser.email);
+
+            if (!user) return;
+
+            if (user.balance < plan.amount) {
+                alert(`الرصيد غير كافي. تحتاج إلى ${plan.amount} جنيه للاستثمار في الخطة ${plan.name}`);
+                return;
+            }
+
+            if (confirm(`هل تريد الاستثمار في الخطة ${plan.name} بمبلغ ${plan.amount} جنيه؟\nالربح اليومي: ${plan.dailyReturn} جنيه\nإجمالي الربح المتوقع: ${plan.totalReturn} جنيه`)) {
+                // Deduct investment amount
+                user.balance -= plan.amount;
+
+                // Add investment
+                const investment = {
+                    id: Date.now(),
+                    planType: planType,
+                    amount: plan.amount,
+                    dailyReturn: plan.dailyReturn,
+                    startDate: new Date().toISOString(),
+                    endDate: new Date(Date.now() + (plan.duration * 24 * 60 * 60 * 1000)).toISOString(),
+                    daysRemaining: plan.duration,
+                    totalEarned: 0
+                };
+
+                user.activeInvestments.push(investment);
+                saveRegisteredUsers();
+                updateUserDisplay();
+
+                alert(`تم الاستثمار بنجاح في الخطة ${plan.name}!\nسيبدأ الربح اليومي من غداً.`);
+            }
+        }
+
+        // Charge step functions
+        function showStep2() {
+            const network = document.getElementById('chargeNetwork').value;
+            if (!network) return;
+
+            document.getElementById('chargeStep1').style.display = 'none';
+            document.getElementById('chargeStep2').style.display = 'block';
+        }
+
+        function showStep3() {
+            const userNumber = document.getElementById('userNumber').value;
+            if (!userNumber) {
+                alert('يرجى إدخال رقم الهاتف');
+                return;
+            }
+
+            document.getElementById('chargeStep2').style.display = 'none';
+            document.getElementById('chargeStep3').style.display = 'block';
+        }
+
+
+
+        function submitChargeRequest() {
+            console.log('submitChargeRequest called'); // Debug log
+
+            // Check if elements exist
+            const networkElement = document.getElementById('chargeNetwork');
+            const userNumberElement = document.getElementById('userNumber');
+            const amountElement = document.getElementById('chargeAmount');
+
+            if (!networkElement || !userNumberElement || !amountElement) {
+                alert('خطأ في العناصر المطلوبة');
+                console.error('Missing elements:', { networkElement, userNumberElement, amountElement });
+                return;
+            }
+
+            // Check if user is logged in
+            if (!isLoggedIn || !currentUser) {
+                alert('يرجى تسجيل الدخول أولاً');
+                console.log('Login status:', { isLoggedIn, currentUser });
+                return;
+            }
+
+            const network = networkElement.value;
+            const userNumber = userNumberElement.value;
+            const amount = parseFloat(amountElement.value);
+
+            console.log('Form data:', { network, userNumber, amount }); // Debug log
+
+            if (!network || !userNumber || !amount) {
+                alert('يرجى ملء جميع الحقول');
+                return;
+            }
+
+            if (amount < 10) {
+                alert('الحد الأدنى للشحن هو 10 جنيه');
+                return;
+            }
+
+            const user = registeredUsers.find(u => u.email === currentUser.email);
+            if (!user) {
+                alert('خطأ في بيانات المستخدم');
+                console.error('User not found:', currentUser.email);
+                return;
+            }
+
+            // Initialize chargeRequests array if it doesn't exist
+            if (!user.chargeRequests) {
+                user.chargeRequests = [];
+            }
+
+            // Create initial charge request (Phase 1)
+            const chargeRequest = {
+                id: Date.now(),
+                network: network,
+                userNumber: userNumber,
+                amount: amount,
+                status: 'pending_admin_approval', // Phase 1: Waiting for admin approval
+                requestDate: new Date().toISOString(),
+                userName: user.name,
+                userEmail: user.email,
+                phase: 1 // Phase 1: Initial request
+            };
+
+            console.log('Created charge request:', chargeRequest); // Debug log
+
+            user.chargeRequests.push(chargeRequest);
+
+            try {
+                // حفظ محلي
+                saveRegisteredUsers();
+                console.log('Saved to localStorage successfully');
+
+                // حفظ في النظام المحلي (موثوق 100%)
+                if (localSync) {
+                    localSync.saveChargeRequest(user, chargeRequest)
+                        .then((success) => {
+                            if (success) {
+                                console.log('✅ Saved to local sync successfully');
+                                alert('✅ تم إرسال طلب الشحن بنجاح!\n🔄 سيظهر في لوحة الإدارة فوراً\n⏰ سيتم مراجعته من قبل الإدارة');
+                            } else {
+                                console.log('❌ Local sync failed');
+                                alert('❌ خطأ في حفظ الطلب - يرجى المحاولة مرة أخرى');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('❌ Error saving to local sync:', error);
+                            alert('❌ خطأ في النظام - يرجى إعادة تحميل الصفحة');
+                        });
+                } else {
+                    alert('❌ خطأ في النظام - يرجى إعادة تحميل الصفحة');
+                }
+            } catch (error) {
+                console.error('Error saving to localStorage:', error);
+                alert('خطأ في حفظ البيانات');
+                return;
+            }
+
+            // Show waiting step
+            document.getElementById('chargeStep3').style.display = 'none';
+            document.getElementById('chargeStep4').style.display = 'block';
+
+            // Update waiting message
+            document.getElementById('waitingTimer').textContent = 'في انتظار مراجعة الإدارة...';
+
+            // Store current charge data
+            window.currentChargeData = chargeRequest;
+
+            // Start checking for admin approval
+            checkForAdminApproval(chargeRequest.id);
+        }
+
+        // Check for admin approval (Phase 1)
+        function checkForAdminApproval(requestId) {
+            const checkInterval = setInterval(() => {
+                const user = registeredUsers.find(u => u.email === currentUser.email);
+                if (!user) {
+                    clearInterval(checkInterval);
+                    return;
+                }
+
+                const request = user.chargeRequests.find(r => r.id === requestId);
+                if (!request) {
+                    clearInterval(checkInterval);
+                    return;
+                }
+
+                if (request.status === 'admin_approved_phase1' && request.adminNumber) {
+                    // Admin approved and provided number
+                    clearInterval(checkInterval);
+                    showAdminNumber(request);
+                } else if (request.status === 'rejected') {
+                    // Admin rejected the request
+                    clearInterval(checkInterval);
+                    showRejectionMessage();
+                }
+            }, 2000); // Check every 2 seconds
+        }
+
+        function showAdminNumber(request) {
+            // Hide waiting step
+            document.getElementById('chargeStep4').style.display = 'none';
+
+            // Show admin number step
+            document.getElementById('chargeStep5').style.display = 'block';
+
+            document.getElementById('adminNumber').textContent = request.adminNumber;
+            document.getElementById('networkInfo').textContent = `شبكة: ${getNetworkName(request.network)}`;
+            document.getElementById('amountInfo').textContent = `المبلغ: ${request.amount} جنيه`;
+
+            // Update current charge data
+            window.currentChargeData = request;
+        }
+
+        function showRejectionMessage() {
+            document.getElementById('chargeStep4').style.display = 'none';
+            alert('تم رفض طلب الشحن من قبل الإدارة');
+            resetChargeForm();
+        }
+
+        function showStep6() {
+            document.getElementById('chargeStep5').style.display = 'none';
+            document.getElementById('chargeStep6').style.display = 'block';
+        }
+
+        function handleScreenshotUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Check file type
+            if (!file.type.startsWith('image/')) {
+                alert('يرجى اختيار ملف صورة صحيح');
+                return;
+            }
+
+            // Check file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('حجم الملف كبير جداً. الحد الأقصى 5 ميجابايت');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                // Store the image data
+                window.uploadedImageData = e.target.result;
+
+                // Show preview
+                document.getElementById('previewImg').src = e.target.result;
+                document.getElementById('imagePreview').style.display = 'block';
+                document.getElementById('confirmChargeBtn').style.display = 'block';
+                document.getElementById('uploadArea').style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeImage() {
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('confirmChargeBtn').style.display = 'none';
+            document.getElementById('uploadArea').style.display = 'block';
+            document.getElementById('screenshotInput').value = '';
+            window.uploadedImageData = null; // Clear the stored image data
+        }
+
+        function confirmCharge() {
+            if (!window.currentChargeData) {
+                alert('خطأ في بيانات الطلب');
+                return;
+            }
+
+            if (!window.uploadedImageData) {
+                alert('يرجى رفع صورة إثبات التحويل أولاً');
+                return;
+            }
+
+            const user = registeredUsers.find(u => u.email === currentUser.email);
+            if (!user) {
+                alert('خطأ في بيانات المستخدم');
+                return;
+            }
+
+            // Find the existing request and update it for Phase 2
+            const requestIndex = user.chargeRequests.findIndex(r => r.id === window.currentChargeData.id);
+            if (requestIndex !== -1) {
+                // Update existing request with screenshot (Phase 2)
+                user.chargeRequests[requestIndex].status = 'pending_final_approval';
+                user.chargeRequests[requestIndex].screenshot = window.uploadedImageData;
+                user.chargeRequests[requestIndex].screenshotDate = new Date().toISOString();
+                user.chargeRequests[requestIndex].phase = 2; // Phase 2: Screenshot submitted
+            }
+
+            saveRegisteredUsers();
+
+            // Show final step
+            document.getElementById('chargeStep6').style.display = 'none';
+            document.getElementById('chargeStep7').style.display = 'block';
+
+            // Clear the uploaded image data
+            window.uploadedImageData = null;
+            window.currentChargeData = null;
+        }
+
+        function resetChargeForm() {
+            // Hide all steps except first
+            for (let i = 1; i <= 7; i++) {
+                document.getElementById(`chargeStep${i}`).style.display = i === 1 ? 'block' : 'none';
+            }
+
+            // Clear all inputs
+            document.getElementById('chargeNetwork').value = '';
+            document.getElementById('userNumber').value = '';
+            document.getElementById('chargeAmount').value = '';
+            document.getElementById('screenshotInput').value = '';
+
+            // Reset image preview
+            removeImage();
+
+            // Clear current charge data
+            window.currentChargeData = null;
+        }
+
+        // Approve charge request (simulated admin function)
+        function approveChargeRequest(requestId) {
+            const user = registeredUsers.find(u => u.email === currentUser.email);
+            if (!user) return;
+
+            const request = user.chargeRequests.find(r => r.id === requestId);
+            if (request && (request.status === 'pending_verification' || request.status === 'pending')) {
+                request.status = 'approved';
+                user.balance += request.amount;
+                saveRegisteredUsers();
+
+                if (isLoggedIn && currentUser.email === user.email) {
+                    updateUserDisplay();
+
+                    // Show success notification
+                    const notification = document.createElement('div');
+                    notification.className = 'charge-notification';
+                    notification.innerHTML = `
+                        <div class="notification-content">
+                            <div class="notification-icon">✅</div>
+                            <div class="notification-text">
+                                <strong>تم قبول طلب الشحن!</strong><br>
+                                تم إضافة ${request.amount} جنيه إلى رصيدك
+                            </div>
+                        </div>
+                    `;
+
+                    // Add notification styles
+                    notification.style.cssText = `
+                        position: fixed;
+                        top: 20px;
+                        right: 20px;
+                        background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+                        color: white;
+                        padding: 15px 20px;
+                        border-radius: 12px;
+                        box-shadow: 0 4px 20px rgba(76, 175, 80, 0.4);
+                        z-index: 10000;
+                        animation: slideInRight 0.5s ease-out;
+                        max-width: 300px;
+                    `;
+
+                    document.body.appendChild(notification);
+
+                    // Remove notification after 5 seconds
+                    setTimeout(() => {
+                        notification.style.animation = 'slideOutRight 0.5s ease-in';
+                        setTimeout(() => {
+                            if (notification.parentNode) {
+                                notification.parentNode.removeChild(notification);
+                            }
+                        }, 500);
+                    }, 5000);
+                }
+            }
+        }
+
+        // Withdraw function
+        function withdrawMoney() {
+            const today = new Date();
+            const dayOfWeek = today.getDay(); // 0 = Sunday, 6 = Saturday
+
+            if (dayOfWeek !== 6) { // Not Saturday
+                alert('السحب متاح فقط يوم السبت من كل أسبوع');
+                return;
+            }
+
+            const amount = parseFloat(document.getElementById('withdrawAmount').value);
+            const method = document.getElementById('withdrawalMethod').value;
+            const walletNumber = document.getElementById('walletNumber').value;
+
+            if (!amount || !method || !walletNumber) {
+                alert('يرجى ملء جميع الحقول');
+                return;
+            }
+
+            if (amount < 10) {
+                alert('الحد الأدنى للسحب هو 10 جنيه');
+                return;
+            }
+
+            const user = registeredUsers.find(u => u.email === currentUser.email);
+            if (!user) return;
+
+            if (amount > user.balance) {
+                alert('المبلغ المطلوب أكبر من الرصيد المتاح');
+                return;
+            }
+
+            if (confirm(`هل تريد سحب ${amount} جنيه إلى ${getNetworkName(method)} رقم ${walletNumber}؟`)) {
+                user.balance -= amount;
+
+                const withdrawRequest = {
+                    id: Date.now(),
+                    amount: amount,
+                    method: method,
+                    walletNumber: walletNumber,
+                    status: 'completed',
+                    requestDate: new Date().toISOString()
+                };
+
+                user.withdrawRequests.push(withdrawRequest);
+                saveRegisteredUsers();
+                updateUserDisplay();
+
+                alert(`تم طلب سحب ${amount} جنيه بنجاح!\nسيتم التحويل خلال 24 ساعة.`);
+
+                // Clear form
+                document.getElementById('withdrawAmount').value = '';
+                document.getElementById('withdrawalMethod').value = '';
+                document.getElementById('walletNumber').value = '';
+            }
+        }
+
+        // Check withdraw status
+        function checkWithdrawStatus() {
+            const today = new Date();
+            const dayOfWeek = today.getDay();
+            const statusDiv = document.getElementById('withdrawStatus');
+            const withdrawBtn = document.getElementById('withdrawBtn');
+
+            if (dayOfWeek === 6) { // Saturday
+                statusDiv.innerHTML = '<div class="withdraw-status allowed">✅ السحب متاح اليوم (يوم السبت)</div>';
+                withdrawBtn.classList.remove('withdraw-disabled');
+                withdrawBtn.disabled = false;
+            } else {
+                const daysUntilSaturday = (6 - dayOfWeek + 7) % 7 || 7;
+                statusDiv.innerHTML = `<div class="withdraw-status not-allowed">❌ السحب متاح فقط يوم السبت (بعد ${daysUntilSaturday} أيام)</div>`;
+                withdrawBtn.classList.add('withdraw-disabled');
+                withdrawBtn.disabled = true;
+            }
+        }
+
+        // Update user display
+        function updateUserDisplay() {
+            const user = registeredUsers.find(u => u.email === currentUser.email);
+            if (!user) return;
+
+            document.getElementById('userBalance').textContent = user.balance.toFixed(2) + ' جنيه';
+            document.getElementById('dailyEarnings').textContent = user.dailyEarnings.toFixed(2) + ' جنيه';
+            document.getElementById('totalEarnings').textContent = user.totalEarnings.toFixed(2) + ' جنيه';
+            document.getElementById('activeInvestments').textContent = user.activeInvestments.length;
+        }
+
+        // Helper function
+        function getNetworkName(networkId) {
+            const networks = {
+                'vodafone': 'فودافون كاش',
+                'etisalat': 'اتصالات كاش',
+                'orange': 'أورانج كاش',
+                'we': 'وي كاش',
+                'bank': 'التحويل البنكي'
+            };
+            return networks[networkId] || networkId;
+        }
+
+        // Daily earnings calculation
+        function calculateDailyEarnings() {
+            registeredUsers.forEach(user => {
+                let dailyTotal = 0;
+
+                user.activeInvestments.forEach(investment => {
+                    if (investment.daysRemaining > 0) {
+                        dailyTotal += investment.dailyReturn;
+                        investment.totalEarned += investment.dailyReturn;
+                        investment.daysRemaining--;
+
+                        // Add to user balance
+                        user.balance += investment.dailyReturn;
+                        user.totalEarnings += investment.dailyReturn;
+                    }
+                });
+
+                user.dailyEarnings = dailyTotal;
+
+                // Remove completed investments
+                user.activeInvestments = user.activeInvestments.filter(inv => inv.daysRemaining > 0);
+            });
+
+            saveRegisteredUsers();
+            if (isLoggedIn) {
+                updateUserDisplay();
+            }
+        }
+
+        // Simulate daily earnings (every 24 hours in real app, every 30 seconds for demo)
+        setInterval(() => {
+            if (registeredUsers.length > 0) {
+                calculateDailyEarnings();
+            }
+        }, 30000); // 30 seconds for demo
+
+        // Check for approved charge requests
+        function checkApprovedChargeRequests() {
+            if (!isLoggedIn || !currentUser) return;
+
+            // Reload user data from localStorage to get latest updates
+            const users = getRegisteredUsers();
+            const user = users.find(u => u.email === currentUser.email);
+            if (!user || !user.chargeRequests) return;
+
+            // Update the global registeredUsers array
+            const userIndex = registeredUsers.findIndex(u => u.email === currentUser.email);
+            if (userIndex !== -1) {
+                registeredUsers[userIndex] = user;
+            }
+
+            // Check for newly approved requests
+            const approvedRequests = user.chargeRequests.filter(req =>
+                req.status === 'approved' && !req.notificationShown
+            );
+
+            approvedRequests.forEach(request => {
+                // Mark as notification shown
+                request.notificationShown = true;
+
+                // Show notification
+                showChargeApprovedNotification(request);
+            });
+
+            if (approvedRequests.length > 0) {
+                localStorage.setItem('solarprofit_users', JSON.stringify(users));
+                updateUserDisplay();
+            }
+        }
+
+        // Get registered users from localStorage
+        function getRegisteredUsers() {
+            const savedUsers = localStorage.getItem('solarprofit_users');
+            return savedUsers ? JSON.parse(savedUsers) : [];
+        }
+
+        // Show charge approved notification
+        function showChargeApprovedNotification(request) {
+            const notification = document.createElement('div');
+            notification.className = 'charge-notification';
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <div class="notification-icon">✅</div>
+                    <div class="notification-text">
+                        <strong>تم قبول طلب الشحن!</strong><br>
+                        تم إضافة ${request.amount} جنيه إلى رصيدك
+                    </div>
+                </div>
+            `;
+
+            // Add notification styles
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 12px;
+                box-shadow: 0 4px 20px rgba(76, 175, 80, 0.4);
+                z-index: 10000;
+                animation: slideInRight 0.5s ease-out;
+                max-width: 300px;
+            `;
+
+            document.body.appendChild(notification);
+
+            // Remove notification after 5 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.5s ease-in';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 500);
+            }, 5000);
+        }
+
+        // Check for approved requests every 10 seconds
+        setInterval(checkApprovedChargeRequests, 10000);
+
+        // Initialize withdraw status on load
+        document.addEventListener('DOMContentLoaded', function () {
+            setTimeout(() => {
+                if (isLoggedIn) {
+                    checkWithdrawStatus();
+                    checkApprovedChargeRequests();
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+
+</html>
